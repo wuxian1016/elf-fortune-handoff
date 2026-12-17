@@ -1,15 +1,18 @@
-# 精灵转运战记 · 微信 0.76.306
-解压 elf-076306.zip，在根目录先执行 node verify.cjs 和 node replay.cjs。前者检查 776 个游戏文件和 JS 语法，后者从 .302 依次重放 .303、.304、.305、.306 补丁并与 game/ 逐字节比对。修改前留副本。本版改动见「0.76.306更新说明.md」，上一版见「0.76.305更新说明.md」。
+# 精灵转运战记 · 微信 0.76.307
+解压 elf-076307.zip，在根目录先执行 node verify.cjs 和 node replay.cjs。前者检查 776 个游戏文件和 JS 语法，后者从 .302 依次重放 .303 到 .307 补丁并与 game/ 逐字节比对（.307 改动的 201 张图片在重放时跳过，由 verify.cjs 校验）。修改前留副本。本版改动见「0.76.307更新说明.md」，前两版见「0.76.306更新说明.md」「0.76.305更新说明.md」。
 ## 微信开发
 导入 game/，project.config.json 的 touristappid 换成有权使用的 AppID，按需配置 cloudfunctions/elfWaveRank 和插件。预览和云排行需要账号权限。未附个人配置、历史二维码或签名。
-包体：0.76.304 原包仅余 1983 字节；0.76.305 代码增加 18.8 KB，另加敌方音效分包 res28（218.6 KB，开机后台并行下载，不阻塞启动）；0.76.306 代码再增加 10.2 KB，victory.mp3 小 360 字节，没有新增文件。上传前必须在开发者工具里重新检查包体。超限时先删 res28：game.json 的 subpackages 和 project.config.json 的 packOptions.include 各删一处 res28，再删 game/res28，游戏照常运行，只是没有敌方音效。按 .304 原包只剩 1983 字节计算，删了 res28 仍会超出约 27 KB（.305 与 .306 的代码增量），需要另定从哪里腾空间。
-game/runtime.js 是当前运行逻辑，game/game.js 是启动入口。仿 reference/changes/076306/build.cjs 在副本做唯一匹配补丁；该目录还含 joker306.js（小丑变身音效源码）、victory306.py（胜利结算音效的离线合成脚本，固定随机种子，可重出）、inputs/victory.mp3。076305 目录含 audio305.js（战斗音效模块源码）、foe305-table.js、res28/、inputs/（重放用的 0.76.304 配置文件）。reference/native、web 和历史构建脚本含旧路径与依赖，不可直接覆盖最新游戏。
+包体：微信规定总包（主包 + 全部分包）≤ 30 MB、主包 ≤ 4 MB。0.76.307 按文件字节算总包 31,200,586 字节（比上限少 256,694 字节），主包 4,088,023 字节（少 106,281 字节）；开发者工具上传时还会压缩 JS，工具显示应更小，以工具为准。资源已压到无损极限，.307 靠透明通道级数削减省出 620 KB（见更新说明）；以后再加素材要先算包体。敌方音效分包 res28（218.6 KB）仍可拆卸：game.json 的 subpackages 和 project.config.json 的 packOptions.include 各删一处 res28，再删 game/res28，游戏照常运行，只是没有敌方音效。
+game/runtime.js 是当前运行逻辑，game/game.js 是启动入口。仿 reference/changes/076307/build.cjs 在副本做唯一匹配补丁；该目录还含 inputs/alpha307.bin 和 alpha307.json（201 张图片的新透明通道块与校验值）、assets307.py 和 alpha307.py（从 .306 重出这些数据，需 Python + Pillow）。076306 目录含 joker306.js（小丑变身音效源码）、victory306.py（胜利结算音效的离线合成脚本，固定随机种子，可重出）。076305 目录含 audio305.js（战斗音效模块源码）、foe305-table.js、res28/、inputs/（重放用的 0.76.304 配置文件）。reference/native、web 和历史构建脚本含旧路径与依赖，不可直接覆盖最新游戏。
 ## 回归
-Node 22 以上、npm install、FFmpeg 加入 PATH 或设置 FFMPEG 绝对路径。npm test（verify + victory + cast + 六章音效与负载调节器 audio + 小丑变身 joker）后运行 node qa/076306/routes.cjs 和 node qa/076306/royal.cjs。另有 dragon、reward、hold、scene、sounds、times 同目录脚本。qa/076304、qa/076305 保留作历史比对，版本号断言针对各自版本。
-性能：node qa/076306/stress.cjs [游戏目录]（无尽高波次，环境变量见脚本开头）；qa/076306/jokerbench.cjs（小丑变身，真实点选流程，环境变量见脚本开头）。数据来自 Node + @napi-rs/canvas 模拟，只能看新旧版相对变化；同版本同参数的战斗哈希应一致。调试开关 GameGlobal.__elfNoCache306=true 时，0.76.306 的变身缓存和局部重画全部不用，画法与 .305 相同，可在同一版本里对照。
-可选：python3 qa/076306/joker-render.py [输出.wav] 用本机 Chrome 真实渲染小丑变身音效（不爆音、跳过即停），给出路径时存成 WAV 试听；python3 qa/076306/scene-render.py 检查六章战斗声场。
-本机已通过：verify 776、replay、npm test、qa/076306 全部场景脚本、小丑变身画面逐帧对照（最大色差 16/765）、变身音效触发/跳过/静音、Chrome 离线渲染变身音效和六章声场。真机待验收：抽到小丑后变身动画是否顺滑（中低端安卓）；两个新音效在手机扬声器和耳机上的听感与音量；0.76.305 列出的高波次帧时间、温度、耗电和战斗音效听感。
-## 0.76.306 改动索引（详见更新说明）
+Node 22 以上、npm install、FFmpeg 加入 PATH 或设置 FFMPEG 绝对路径。npm test（verify + victory + cast + 六章音效与负载调节器 audio + 小丑变身 joker + 长时间游玩内存 memory）后运行 node qa/076307/routes.cjs 和 node qa/076307/royal.cjs。另有 dragon、reward、hold、scene、sounds、times 同目录脚本。qa/076304–076306 保留作历史比对，版本号断言针对各自版本。
+性能：node qa/076307/stress.cjs [游戏目录]（无尽高波次，环境变量见脚本开头）；qa/076307/jokerbench.cjs（小丑变身，真实点选流程）；qa/076307/memorybench.cjs（连续多章的内存统计，配 memhooks.js）。内存调试：GameGlobal.__mem307 记录淘汰次数与字节，GameGlobal.__budget307 可临时改图片预算（字节）。数据来自 Node + @napi-rs/canvas 模拟，只能看新旧版相对变化；同版本同参数的战斗哈希应一致。调试开关 GameGlobal.__elfNoCache306=true 时，0.76.306 的变身缓存和局部重画全部不用，画法与 .305 相同，可在同一版本里对照。
+可选：python3 qa/076307/joker-render.py [输出.wav] 用本机 Chrome 真实渲染小丑变身音效（不爆音、跳过即停），给出路径时存成 WAV 试听；python3 qa/076307/scene-render.py 检查六章战斗声场。
+本机已通过：verify 776、replay、npm test（含内存回归）、qa/076307 全部场景脚本、Chrome 离线渲染变身音效和六章声场、同参数战斗哈希与 .306 一致。真机待验收：老手机长时间游玩是否还会内存告警或闪退；被淘汰的图片重新加载时的一瞬间占位；上传时开发者工具显示的包体；前几版列出的变身流畅度、音效听感、高波次帧时间、温度和耗电。
+## 0.76.307 改动索引（详见更新说明）
+- 内存：音效库解码后按原始采样率（16/24 kHz）存放，开局音频内存 67 → 29 MB；精灵图缓存 Fl 与界面图片缓存 Yc 记录最近使用时间，解码总量超 72 MB 时淘汰 45 秒没显示过的图（轮盘图标除外）；微信内存告警时淘汰 4 秒没显示过的图、清 Boss 动作帧 yn 和护盾帧 $3 等可重建缓存并触发垃圾回收。
+- 包体：309 张 256 级透明度的图片按软硬分档量化到 32/64 级（误差 ≤ 4/255），彩色数据不变，201 张变小，总包少 620 KB，降到 29.76 MB。
+## 0.76.306 改动索引
 - 小丑轮盘变身卡顿：变身期间只重画下方轮盘面板（其余部分用整屏重画那一帧存下的位图）；三选一弹窗出现小丑道具时提前画好小丑框大图（原来在「命中」那一帧现画）；皇冠落定后改贴按屏幕像素生成的缓存；光晕改缓存贴图；装备小丑后转轮盘也走局部重画。
 - 胜利结算新音效：victory.mp3 换成新音效，播放时机和逻辑不变。
 - 抽到小丑的轮盘变身音效：新增，WebAudio 现场合成，跟变身时间轴；打断、静音、切后台时淡出。轮盘原有音效不动。
@@ -19,4 +22,4 @@ Node 22 以上、npm install、FFmpeg 加入 PATH 或设置 FFMPEG 绝对路径�
 - 音效：战斗总线（按章声场、首领加重、安全限幅、高频激励）、六章环境声、敌方小怪/首领/龙战败音效同步播放、护盾受击/破碎、开战鼓点。轮盘音效不动。
 - 未改：旧测试存档键（elf-ally-third-v1: 等前缀）复制后不清理，可能占用存储；涉及其他测试版存档，没有动。
 ## 范围
-conversation.jsonl 是可恢复的脱敏记录和用户摘录，非完整逐字聊天。以本版和最新决定为准。links.json 含历史入口与权限。galleries.zip 为精简分馆快照，按 README.md 补外置媒体。音乐馆网页没有随 .305/.306 更新：战斗页小怪、首领音效仍标「未接入微信战斗」（.305 已接入），胜利号角仍是旧版。已取消或未采用方案仅列索引。
+conversation.jsonl 是可恢复的脱敏记录和用户摘录，非完整逐字聊天。以本版和最新决定为准。links.json 含历史入口与权限。galleries.zip 为精简分馆快照，按 README.md 补外置媒体。音乐馆网页没有随 .305–.307 更新：战斗页小怪、首领音效仍标「未接入微信战斗」（.305 已接入），胜利号角仍是旧版。已取消或未采用方案仅列索引。
