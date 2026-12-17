@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精灵转运战记 0.76.308 前后对比</title>
+<meta name="description" content="微信小游戏《精灵转运战记》0.76.308 改动前后对比：战斗音效、胜利结算音乐、小丑轮盘变身音效、角色显示尺寸和操作流畅度。">
+<style>
+:root{color-scheme:light dark;--bg:#f4ead1;--panel:#fffaf0;--ink:#3d2a17;--soft:#6f5a40;--line:#d9c7a0;--leaf:#4f7f2f;--gold:#b9791a;--old:#8a6f55;--onleaf:#fffaf0;--edge:#fffaf0;--ongold:#fff;--alt:#efe2c2}
+@media(prefers-color-scheme:dark){:root{--bg:#17140f;--panel:#221d16;--ink:#f1e6cc;--soft:#c9b896;--line:#4a3d2b;--leaf:#9cc76f;--gold:#f0b54a;--old:#b49c7c;--onleaf:#14120c;--edge:#2a2419;--ongold:#1b150c;--alt:#1c1812}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+.band{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--leaf);color:var(--onleaf)}
+header h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:62ch;font-size:17px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.shot{border-radius:14px;border:3px solid var(--edge);width:100%}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}
+h3{font-size:18px;margin:18px 0 8px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+figcaption{font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+figcaption small{font-weight:400;color:var(--soft)}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--ink);font-weight:600}
+.tag.new{background:var(--gold);color:var(--ongold)}
+audio{width:100%;margin-top:4px}
+ul{padding-left:1.2em;margin:8px 0}
+li{margin:4px 0}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:640px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.why b{color:var(--gold)}
+.bars{display:grid;gap:16px;margin-top:10px}
+.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--old)}
+.bar i.n{background:var(--leaf)}
+.bar span{text-align:right;font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.nav a{color:inherit;font-weight:700}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+section.alt{background:var(--alt)}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero"><div>
+<h1>0.76.308 改了什么，前后对比</h1>
+<p>战斗音效全部重做、胜利音乐和小丑变身音效重做、角色显示尺寸统一、操作流畅度和发热优化。下面每一项都放了旧版和新版，可以直接对照。</p>
+<nav class="nav"><a href="#sound">战斗音效</a><a href="#victory">胜利音乐</a><a href="#joker">小丑变身</a><a href="#size">角色尺寸</a><a href="#perf">流畅度</a></nav>
+</div><img class="shot" src="formation_after.jpg" alt="新版布阵区：普通角色一样大，紫金二三段和骑兵更大"></div></header>
+
+<section class="band" id="sound"><div class="wrap">
+<h2>战斗音效：去掉回声和尖锐的叮声，换成武器声</h2>
+<p class="lead">同一场战斗（同阵容、同种子、三倍速），在测试环境里录下游戏对音频做的每一步，再用浏览器的音频引擎原样重放。旧版能听到洞穴回声、倍速升调和护盾的「叮」。</p>
+<div class="pair">
+<figure><figcaption><span>幽深洞穴 · 三倍速</span><span class="tag">旧版 0.76.307</span></figcaption><audio controls preload="metadata" src="cave_before.mp3"></audio></figure>
+<figure><figcaption><span>幽深洞穴 · 三倍速</span><span class="tag new">新版 0.76.308</span></figcaption><audio controls preload="metadata" src="cave_after.mp3"></audio></figure>
+<figure><figcaption><span>开阔森林 · 三倍速</span><span class="tag">旧版 0.76.307</span></figcaption><audio controls preload="metadata" src="forest_before.mp3"></audio></figure>
+<figure><figcaption><span>开阔森林 · 三倍速</span><span class="tag new">新版 0.76.308</span></figcaption><audio controls preload="metadata" src="forest_after.mp3"></audio></figure>
+</div>
+<div class="why">
+<div><h3>原因</h3><ul>
+<li>每章都挂着梳状反馈延迟和回声（洞穴章还有 230 毫秒回声），所以都像在山洞里</li>
+<li>护盾受击用 1.7–2.6 kHz 的正弦、三角波；洞穴水滴、晶体音、鸟鸣也都是有音高的「叮」</li>
+<li>攻击音效跟着倍速升调，三倍速高了约一个半八度；原音效库只有 8 kbps，本身发闷</li>
+</ul></div>
+<div><h3>改法</h3><ul>
+<li>新做 83 个武器音效：剑、斧锤、长枪、双刃、骑枪、弓、弩、火炮、卡牌、爪、咬，法术分火、冰、雷、毒、暗、圣光、自然、奥术</li>
+<li>干声，不加回声；打击声 60 毫秒内收尾，不用持续的铃音</li>
+<li>挥击最响的一刻对准出手，命中声和命中同一帧；倍速不升调</li>
+<li>人多时限流，技能和首领优先</li>
+</ul></div>
+</div>
+<h3>新武器音效逐个试听</h3>
+<p class="note">顺序：剑、斧锤、长枪、弓、弩、火炮、火、冰、雷、暗、圣光、治疗、格挡、护盾破碎、爪、咬、重砸、骑兵冲锋、卡牌、开战鼓。</p>
+<audio controls preload="none" src="weapons_after.mp3"></audio>
+</div></section>
+
+<section class="band alt" id="victory"><div class="wrap">
+<h2>胜利结算音乐：更优雅、有精灵感</h2>
+<p class="lead">竖琴上行刮奏开场，长笛旋律（第二小节用升 4 级的和声色彩），落在长音上，收尾轻柔的钢片琴。约 3 秒，响度和原来一样。</p>
+<div class="pair">
+<figure><figcaption><span>胜利结算</span><span class="tag">旧版</span></figcaption><audio controls preload="metadata" src="victory_before.mp3"></audio></figure>
+<figure><figcaption><span>胜利结算</span><span class="tag new">新版</span></figcaption><audio controls preload="metadata" src="victory_after.mp3"></audio></figure>
+</div>
+</div></section>
+
+<section class="band" id="joker"><div class="wrap">
+<h2>抽到小丑：轮盘变身音效和动画逐点对齐</h2>
+<p class="lead">同一段变身动画，分别配旧音效和新音效。新版按动画每个节点配声：飞入破风、落槽「咔」、鼓滚施法、命中变身的镲和烟、皇冠两次弹跳、光沿边框滑下的下滑哨、按键合拢的小号「嗒—哒！」。</p>
+<div class="pair">
+<figure><figcaption><span>变身动画</span><span class="tag">旧音效 0.76.306</span></figcaption><video controls playsinline preload="metadata" poster="joker_poster.jpg" src="joker_before.mp4"></video></figure>
+<figure><figcaption><span>变身动画</span><span class="tag new">新音效 0.76.308</span></figcaption><video controls playsinline preload="metadata" poster="joker_poster.jpg" src="joker_after.mp4"></video></figure>
+</div>
+</div></section>
+
+<section class="band alt" id="size"><div class="wrap">
+<h2>角色尺寸：普通角色一样大，紫金二三段和骑兵更大</h2>
+<p class="lead">按角色主体（去掉长杖、长枪等细长部分后的头顶到脚底）统一。卡片里所有角色一样大；战场上普通角色一样大，传说（紫）和最高品质（金）的二段、三段放大，骑兵保持原来的高度。</p>
+<h3>选择要消耗的伙伴</h3>
+<div class="pair">
+<figure><figcaption><span>见习法师偏小</span><span class="tag">旧版</span></figcaption><img src="feed_before.jpg" alt="旧版消耗伙伴弹窗，见习法师比见习战士小"></figure>
+<figure><figcaption><span>三个职业一样大</span><span class="tag new">新版</span></figcaption><img src="feed_after.jpg" alt="新版消耗伙伴弹窗，见习法师、弓手、战士一样大"></figure>
+</div>
+<h3>布阵区</h3>
+<div class="pair">
+<figure><figcaption><span>布阵区</span><span class="tag">旧版</span></figcaption><img src="formation_before.jpg" alt="旧版布阵区"></figure>
+<figure><figcaption><span>布阵区</span><span class="tag new">新版</span></figcaption><img src="formation_after.jpg" alt="新版布阵区"></figure>
+</div>
+<details><summary>全部 155 个角色在战场上的显示高度（带 * 的是紫金二三段）</summary>
+<div class="pair">
+<figure><figcaption><span>155 个角色</span><span class="tag">旧版</span></figcaption><img src="roles_before.jpg" alt="旧版全部角色显示高度对照"></figure>
+<figure><figcaption><span>155 个角色</span><span class="tag new">新版</span></figcaption><img src="roles_after.jpg" alt="新版全部角色显示高度对照"></figure>
+</div></details>
+</div></section>
+
+<section class="band" id="perf"><div class="wrap">
+<h2>操作流畅度和长时间游玩</h2>
+<p class="lead">逐个界面点按钮、拖列表、静置测了一遍。改了三处整屏重画和临时内存，加上新音效系统本身更省。灰色是旧版，绿色是新版。</p><div class="bars">
+<div><div><b>战斗中击杀入账时整屏重画</b> <span class="note">第 25 波、12 人、三倍速，300 帧里</span></div><div class="bar"><span style="text-align:left">旧版</span><i style="width:100%"></i><span>61 帧</span></div><div class="bar"><span style="text-align:left">新版</span><i class="n" style="width:3%"></i><span>2 帧</span></div></div>
+<div><div><b>召唤拉杆动画整屏重画</b> <span class="note">连续召唤 6 次</span></div><div class="bar"><span style="text-align:left">旧版</span><i style="width:100%"></i><span>321 帧</span></div><div class="bar"><span style="text-align:left">新版</span><i class="n" style="width:44%"></i><span>142 帧</span></div></div>
+<div><div><b>技能特效每帧产生的临时内存</b> <span class="note">越少，垃圾回收越少、越不发热</span></div><div class="bar"><span style="text-align:left">旧版</span><i style="width:100%"></i><span>908 KB</span></div><div class="bar"><span style="text-align:left">新版</span><i class="n" style="width:72%"></i><span>652 KB</span></div></div>
+<div><div><b>一场 6.4 秒战斗新建的音源</b> <span class="note">旧版要不停重启音效去对齐动作</span></div><div class="bar"><span style="text-align:left">旧版</span><i style="width:100%"></i><span>218 个</span></div><div class="bar"><span style="text-align:left">新版</span><i class="n" style="width:23%"></i><span>51 个</span></div></div>
+<div><div><b>开局解码后的音频内存</b> <span class="note">删掉了旧角色音效库</span></div><div class="bar"><span style="text-align:left">旧版</span><i style="width:100%"></i><span>29 MB</span></div><div class="bar"><span style="text-align:left">新版</span><i class="n" style="width:55%"></i><span>16 MB</span></div></div>
+</div>
+<div class="why"><div><h3>检查过、正常的</h3><ul><li>主界面静止时每秒只重画约 7 帧（底栏「可购买」发光），弹窗静止时不重画</li><li>图鉴拖动约 2.2 毫秒一帧</li><li>从第 19 波玩到第 40 波，JS 内存 24→31 MB 后平稳；各类缓存都有上限，没有越玩越多的东西</li></ul></div><div><h3>这次没改的</h3><ul><li>提示条显示的约 2 秒里点选伙伴，仍会整屏重画</li><li>打开弹窗的第一帧 7–18 毫秒</li><li>战斗中打开「战斗统计」时每帧整屏重画</li></ul></div></div>
+<p class="note">数据来自电脑上的模拟测试（Node + 模拟画布），只能看新旧版的相对变化；手机上的实际帧率、温度和耗电需要真机验证。</p>
+</div></section>
+
+<footer class="band alt"><div class="wrap note">
+战斗结果不受影响：同阵容同种子的战斗哈希与 0.76.307 完全一致。录音由测试环境离线重放生成，音量和手机外放会有差别，请以真机为准。
+</div></footer>
+</body>
+</html>
