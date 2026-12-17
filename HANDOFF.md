@@ -1,15 +1,21 @@
-# 精灵转运战记 · 微信 0.76.307
-解压 elf-076307.zip，在根目录先执行 node verify.cjs 和 node replay.cjs。前者检查 776 个游戏文件和 JS 语法，后者从 .302 依次重放 .303 到 .307 补丁并与 game/ 逐字节比对（.307 改动的 201 张图片在重放时跳过，由 verify.cjs 校验）。修改前留副本。本版改动见「0.76.307更新说明.md」，前两版见「0.76.306更新说明.md」「0.76.305更新说明.md」。
+# 精灵转运战记 · 微信 0.76.308
+解压 elf-076308.zip，在根目录先执行 node verify.cjs 和 node replay.cjs。前者检查 775 个游戏文件和 JS 语法，后者从 .302 依次重放 .303 到 .308 补丁并与 game/ 逐字节比对（.307 改动的 201 张图片在重放时跳过，由 verify.cjs 校验）。修改前留副本。本版改动见「0.76.308更新说明.md」，前几版见「0.76.307更新说明.md」「0.76.306更新说明.md」「0.76.305更新说明.md」。
 ## 微信开发
 导入 game/，project.config.json 的 touristappid 换成有权使用的 AppID，按需配置 cloudfunctions/elfWaveRank 和插件。预览和云排行需要账号权限。未附个人配置、历史二维码或签名。
-包体：微信规定总包（主包 + 全部分包）≤ 30 MB、主包 ≤ 4 MB。0.76.307 按文件字节算总包 31,200,586 字节（比上限少 256,694 字节），主包 4,088,023 字节（少 106,281 字节）；开发者工具上传时还会压缩 JS，工具显示应更小，以工具为准。资源已压到无损极限，.307 靠透明通道级数削减省出 620 KB（见更新说明）；以后再加素材要先算包体。敌方音效分包 res28（218.6 KB）仍可拆卸：game.json 的 subpackages 和 project.config.json 的 packOptions.include 各删一处 res28，再删 game/res28，游戏照常运行，只是没有敌方音效。
-game/runtime.js 是当前运行逻辑，game/game.js 是启动入口。仿 reference/changes/076307/build.cjs 在副本做唯一匹配补丁；该目录还含 inputs/alpha307.bin 和 alpha307.json（201 张图片的新透明通道块与校验值）、assets307.py 和 alpha307.py（从 .306 重出这些数据，需 Python + Pillow）。076306 目录含 joker306.js（小丑变身音效源码）、victory306.py（胜利结算音效的离线合成脚本，固定随机种子，可重出）。076305 目录含 audio305.js（战斗音效模块源码）、foe305-table.js、res28/、inputs/（重放用的 0.76.304 配置文件）。reference/native、web 和历史构建脚本含旧路径与依赖，不可直接覆盖最新游戏。
+包体：微信规定总包（主包 + 全部分包）≤ 30 MB、主包 ≤ 4 MB。0.76.308 按文件字节算总包 31,183,152 字节（比上限少 274,128 字节），主包 4,070,589 字节（少 123,715 字节）；开发者工具上传时还会压缩 JS，工具显示应更小，以工具为准。资源已压到无损极限，.307 靠透明通道级数削减省出 620 KB（见更新说明）；以后再加素材要先算包体。敌方音效分包 res28（218.6 KB，.308 起只用其中的登场、战败叫声）仍可拆卸：game.json 的 subpackages 和 project.config.json 的 packOptions.include 各删一处 res28，再删 game/res28，游戏照常运行，只是没有敌方叫声。
+game/runtime.js 是当前运行逻辑，game/game.js 是启动入口。仿 reference/changes/076308/build.cjs 在副本做唯一匹配补丁。076308 目录含 audio308.js（新战斗音效引擎源码）、joker308.js（小丑变身播放源码）、perf308.cjs（流畅度补丁）、sfx308.py/dsp308.py（武器音效库合成，固定种子可重出 fx308.wav，再用 lame -m m -V 5 --resample 32 编码）、victory308.py、joker308.py、size308.py（角色尺寸表）、weapons308.py（角色法术属性和敌人武器材质表）、inputs/（音频成品、fx308.json 片段表和 fx308.onset、size308.json、weapons308.json、角色裁切和星级数据），compare/（前后对比页源文件）。076307 目录该目录还含 inputs/alpha307.bin 和 alpha307.json（201 张图片的新透明通道块与校验值）、assets307.py 和 alpha307.py（从 .306 重出这些数据，需 Python + Pillow）。076306 目录含 joker306.js（小丑变身音效源码）、victory306.py（胜利结算音效的离线合成脚本，固定随机种子，可重出）。076305 目录含 audio305.js（战斗音效模块源码）、foe305-table.js、res28/、inputs/（重放用的 0.76.304 配置文件）。reference/native、web 和历史构建脚本含旧路径与依赖，不可直接覆盖最新游戏。
 ## 回归
-Node 22 以上、npm install、FFmpeg 加入 PATH 或设置 FFMPEG 绝对路径。npm test（verify + victory + cast + 六章音效与负载调节器 audio + 小丑变身 joker + 长时间游玩内存 memory）后运行 node qa/076307/routes.cjs 和 node qa/076307/royal.cjs。另有 dragon、reward、hold、scene、sounds、times 同目录脚本。qa/076304–076306 保留作历史比对，版本号断言针对各自版本。
-性能：node qa/076307/stress.cjs [游戏目录]（无尽高波次，环境变量见脚本开头）；qa/076307/jokerbench.cjs（小丑变身，真实点选流程）；qa/076307/memorybench.cjs（连续多章的内存统计，配 memhooks.js）。内存调试：GameGlobal.__mem307 记录淘汰次数与字节，GameGlobal.__budget307 可临时改图片预算（字节）。数据来自 Node + @napi-rs/canvas 模拟，只能看新旧版相对变化；同版本同参数的战斗哈希应一致。调试开关 GameGlobal.__elfNoCache306=true 时，0.76.306 的变身缓存和局部重画全部不用，画法与 .305 相同，可在同一版本里对照。
-可选：python3 qa/076307/joker-render.py [输出.wav] 用本机 Chrome 真实渲染小丑变身音效（不爆音、跳过即停），给出路径时存成 WAV 试听；python3 qa/076307/scene-render.py 检查六章战斗声场。
-本机已通过：verify 776、replay、npm test（含内存回归）、qa/076307 全部场景脚本、Chrome 离线渲染变身音效和六章声场、同参数战斗哈希与 .306 一致。真机待验收：老手机长时间游玩是否还会内存告警或闪退；被淘汰的图片重新加载时的一瞬间占位；上传时开发者工具显示的包体；前几版列出的变身流畅度、音效听感、高波次帧时间、温度和耗电。
-## 0.76.307 改动索引（详见更新说明）
+Node 22 以上、npm install、FFmpeg 加入 PATH 或设置 FFMPEG 绝对路径。npm test（verify + victory + 战斗音效 fx（1 倍速、3 倍速）+ 六章音效总线与负载调节器 audio + 小丑变身 joker + 长时间游玩内存 memory）后运行 node qa/076308/routes.cjs 和 node qa/076308/royal.cjs。另有 dragon、reward、hold、scene、sounds 同目录脚本；sizeshots.cjs 截布阵区和消耗伙伴弹窗（OUT=目录，TEAM=角色编号列表）。旧的 cast、times 测的是已删除的角色音效库，.308 起由 fx.cjs 取代。qa/076304–076307 保留作历史比对，版本号断言针对各自版本。
+性能：node qa/076308/stress.cjs [游戏目录]（无尽高波次，环境变量见脚本开头）；qa/076308/jokerbench.cjs（小丑变身，真实点选流程）；qa/076308/memorybench.cjs（连续多章的内存统计，配 memhooks.js）。内存调试：GameGlobal.__mem307 记录淘汰次数与字节，GameGlobal.__budget307 可临时改图片预算（字节）。数据来自 Node + @napi-rs/canvas 模拟，只能看新旧版相对变化；同版本同参数的战斗哈希应一致。调试开关 GameGlobal.__elfNoCache306=true 时，0.76.306 的变身缓存和局部重画全部不用，画法与 .305 相同，可在同一版本里对照。
+可选：reference/changes/076308/compare/ 里有对比页（index.html 和全部试听、截图、视频），录音的做法：qa 测试桩注入 recorder.js 录下音频图的每一步，再用 replay.py 在 Chrome 的 OfflineAudioContext 原样重放（见 compare/README.md）。
+本机已通过：verify 775、replay、npm test、qa/076308 全部场景脚本、同参数战斗哈希与 .307 一致。真机待验收：新战斗音效、胜利音乐、小丑变身音效的听感和音量；布阵区和各卡片里的角色大小；长时间游玩的流畅度、温度和耗电；上传时开发者工具显示的包体；前几版列出的待验收项。
+## 0.76.308 改动索引（详见更新说明）
+- 战斗音效：去掉 .305 的战斗总线混响/回声/激励和有音高的环境点缀；新武器音效库 fx308.mp3（83 个声音）按武器类型、法术属性、目标材质选声，由战斗类 event()/release()/hit() 的只读钩子（GameGlobal.__ev308/__rel308/__hit308/__blk308）驱动，挥击峰值对准出手，倍速不升调，限流（同名间隔、每 60 毫秒 3 个、同时 14 个）；res28 只留登场/战败叫声原速播放；删除 hero0–2。
+- 胜利音乐：victory.mp3 换成竖琴、长笛、弦乐的短乐句（约 3.05 秒，响度不变），兜底播放器时长 3.4 秒。
+- 小丑变身音效：整段预渲染 joker308.mp3，按动画进度 M1 起播并在偏差 > 80 毫秒时重新对齐；接口名沿用 joker306/jokerStop306/jokerOn306。
+- 角色尺寸：VS308（战场绘制高度：普通主体 88、紫金二段 ×1.08、三段 ×1.14、骑兵不变）、RF308（卡片按主体占 86% 统一）；vis308() 取代绘制处的 us()×regalia170，逻辑里的 us()/vf() 不变。
+- 流畅度：战斗中资源入账只重画顶栏、技能拖尾复用暂存数组、召唤拉杆动画只重画轮盘面板（perf308.cjs）。
+## 0.76.307 改动索引
 - 内存：音效库解码后按原始采样率（16/24 kHz）存放，开局音频内存 67 → 29 MB；精灵图缓存 Fl 与界面图片缓存 Yc 记录最近使用时间，解码总量超 72 MB 时淘汰 45 秒没显示过的图（轮盘图标除外）；微信内存告警时淘汰 4 秒没显示过的图、清 Boss 动作帧 yn 和护盾帧 $3 等可重建缓存并触发垃圾回收。
 - 包体：309 张 256 级透明度的图片按软硬分档量化到 32/64 级（误差 ≤ 4/255），彩色数据不变，201 张变小，总包少 620 KB，降到 29.76 MB。
 ## 0.76.306 改动索引
@@ -22,4 +28,4 @@ Node 22 以上、npm install、FFmpeg 加入 PATH 或设置 FFMPEG 绝对路径�
 - 音效：战斗总线（按章声场、首领加重、安全限幅、高频激励）、六章环境声、敌方小怪/首领/龙战败音效同步播放、护盾受击/破碎、开战鼓点。轮盘音效不动。
 - 未改：旧测试存档键（elf-ally-third-v1: 等前缀）复制后不清理，可能占用存储；涉及其他测试版存档，没有动。
 ## 范围
-conversation.jsonl 是可恢复的脱敏记录和用户摘录，非完整逐字聊天。以本版和最新决定为准。links.json 含历史入口与权限。galleries.zip 为精简分馆快照，按 README.md 补外置媒体。音乐馆网页没有随 .305–.307 更新：战斗页小怪、首领音效仍标「未接入微信战斗」（.305 已接入），胜利号角仍是旧版。已取消或未采用方案仅列索引。
+conversation.jsonl 是可恢复的脱敏记录和用户摘录，非完整逐字聊天。以本版和最新决定为准。links.json 含历史入口与权限。galleries.zip 为精简分馆快照，按 README.md 补外置媒体。音乐馆网页没有随 .305–.308 更新：战斗页的角色、小怪、首领音效是旧素材（.308 起游戏里改用新武器音效库，只保留敌方登场/战败叫声），胜利号角和小丑变身也是旧版。已取消或未采用方案仅列索引。
