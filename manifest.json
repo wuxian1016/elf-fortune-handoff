@@ -1,0 +1,24 @@
+[
+ {
+  "name": "elf-076305.zip",
+  "size": 37402104,
+  "sha256": "8440cea4db80d24ca3e58f6ed55c55dab6268d883ae1cdccdbd652e051b8b589",
+  "parts": [
+   [
+    "elf-076305.zip.001",
+    15728640,
+    "16e76d6cae9316f2e871adea49f0aa0188f93d9ecf309a9be8a6a24d59e86893"
+   ],
+   [
+    "elf-076305.zip.002",
+    15728640,
+    "384fddf7bb512b079309c93b37a3038fb16d593d494e4f7dfe0d52f2c6311134"
+   ],
+   [
+    "elf-076305.zip.003",
+    5944824,
+    "1e5162622cc378fd69b0cde3ee5c24542b895b65400b1a6d7df987c996cfbfb0"
+   ]
+  ]
+ }
+]
