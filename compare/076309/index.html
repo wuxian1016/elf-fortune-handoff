@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精灵转运战记 0.76.309 前后对比</title>
+<meta name="description" content="微信小游戏《精灵转运战记》0.76.309 改动前后对比：龙喷火音效按参考重做，胜利结算音乐换回 0.76.307 那版。">
+<style>
+:root{color-scheme:light dark;--bg:#f4ead1;--panel:#fffaf0;--ink:#3d2a17;--soft:#6f5a40;--line:#d9c7a0;--leaf:#4f7f2f;--gold:#b9791a;--fire:#b8431c;--onleaf:#fffaf0;--ongold:#fff;--alt:#efe2c2}
+@media(prefers-color-scheme:dark){:root{--bg:#17140f;--panel:#221d16;--ink:#f1e6cc;--soft:#c9b896;--line:#4a3d2b;--leaf:#9cc76f;--gold:#f0b54a;--fire:#ff8a4c;--onleaf:#14120c;--ongold:#1b150c;--alt:#1c1812}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+.band{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--fire);color:#fff8ee}
+header h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:64ch;font-size:17px}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.nav a{color:inherit;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}
+h3{font-size:18px;margin:22px 0 8px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+figcaption{font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--ink);font-weight:600}
+.tag.new{background:var(--gold);color:var(--ongold)}
+audio{width:100%;margin-top:4px}
+ul{padding-left:1.2em;margin:8px 0}
+li{margin:4px 0}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:640px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.note{font-size:14px;color:var(--soft)}
+section.alt{background:var(--alt)}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+td:first-child,th:first-child{white-space:nowrap}
+.scroll{overflow-x:auto}
+.spec{background:#000;border-radius:10px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>0.76.309 改了什么，前后对比</h1>
+<p>龙的喷火声找了几段专业的龙喷火音效做参考，重新做了一遍，并且跟着画面里火焰的长短播放；胜利结算音乐换回 0.76.307 那版，其他声音保持 0.76.308 的新版。</p>
+<nav class="nav"><a href="#battle">龙战实录</a><a href="#single">单独试听</a><a href="#ref">参考了什么</a><a href="#sync">怎么跟画面走</a><a href="#victory">胜利音乐</a></nav>
+</div></header>
+
+<section class="band" id="battle"><div class="wrap">
+<h2>龙战实录：同一场战斗，新旧两版</h2>
+<p class="lead">同阵容、同随机种子、一倍速，在测试环境里录下游戏对音频做的每一步，再用浏览器的音频引擎原样重放，各取 12 秒。这两场里龙在半血狂暴，喷火很密；伙伴的武器声两版相同。</p>
+<div class="pair">
+<figure><figcaption><span>焚天魔龙（第一章）</span><span class="tag">旧版 0.76.308</span></figcaption><audio controls preload="metadata" src="battle13_before.mp3"></audio></figure>
+<figure><figcaption><span>焚天魔龙（第一章）</span><span class="tag new">新版 0.76.309</span></figcaption><audio controls preload="metadata" src="battle13_after.mp3"></audio></figure>
+<figure><figcaption><span>末日龙魔（第五章）</span><span class="tag">旧版 0.76.308</span></figcaption><audio controls preload="metadata" src="battle63_before.mp3"></audio></figure>
+<figure><figcaption><span>末日龙魔（第五章）</span><span class="tag new">新版 0.76.309</span></figcaption><audio controls preload="metadata" src="battle63_after.mp3"></audio></figure>
+</div>
+<div class="why">
+<div><h3>旧版的问题</h3><ul>
+<li>喷火声是一块块突然开关的平噪声，100 赫兹到 1 万赫兹一样亮，几乎没有低频，每 0.4 秒「突突」一下</li>
+<li>技能那几段夹着持续 0.3–1 秒的「叮」音（惑心魔龙、刃甲魔龙最明显）</li>
+<li>固定播 1.2–2.3 秒，倍速、目标先死、龙被眩晕时都不跟着画面停</li>
+<li>每次喷火还叠一个「火球出手」声，每个被烧到的人各一个命中声，溅射目标再加一个首领冲击声</li>
+</ul></div>
+<div><h3>新版</h3><ul>
+<li>出手前一声吸气，喷火开始时「轰」地起火，龙吼和火焰一起出来，之后是持续翻滚的火焰声，火熄时高频先没、低频再拖一会儿，带几声余烬噼啪</li>
+<li>全部是干声，没有回声，没有有音高的「叮」</li>
+<li>只给主目标一个轻的命中声，溅射目标不出声；不再放「火球出手」声</li>
+<li>整体响度和旧版持平（游戏里瞬时响度相差 0.3–1.1 分贝）</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="single"><div class="wrap">
+<h2>单独试听</h2>
+<p class="lead">新版按游戏里的播放方式离线合成（吸气对准喷火开始，火焰按一倍速烧 1.7 秒后消退接收尾，每条龙的音高、音色和音量同游戏），旧版是原来的音效文件。</p>
+<h3>一口普通喷火（焚天魔龙）</h3>
+<div class="pair">
+<figure><figcaption><span>普通喷火</span><span class="tag">旧版</span></figcaption><audio controls preload="metadata" src="one_13_before.mp3"></audio></figure>
+<figure><figcaption><span>普通喷火</span><span class="tag new">新版</span></figcaption><audio controls preload="metadata" src="one_13_after.mp3"></audio></figure>
+</div>
+<h3>六条龙各一口</h3>
+<p class="note">顺序：焚天魔龙、石化龙魔、惑心魔龙、刃甲魔龙、末日龙魔、时空魔龙。新版按体型和火色调整：石化低一点，末日最低最厚，惑心偏亮，刃甲（蓝白火）更亮更嘶，时空偏空。</p>
+<div class="pair">
+<figure><figcaption><span>六条龙</span><span class="tag">旧版</span></figcaption><audio controls preload="metadata" src="six_before.mp3"></audio></figure>
+<figure><figcaption><span>六条龙</span><span class="tag new">新版</span></figcaption><audio controls preload="metadata" src="six_after.mp3"></audio></figure>
+</div>
+<h3>技能喷火</h3>
+<p class="note">顺序：焚天魔龙、惑心魔龙、刃甲魔龙、末日龙魔、时空魔龙（石化龙魔的技能是石化凝视，不是喷火，没改）。新版在喷火上加一声更大的龙吼，后四条龙各有一段没有音高的点缀：气流旋转、鳞片刮擦、灼烧噼啪、倒吸加咔嗒。</p>
+<div class="pair">
+<figure><figcaption><span>技能喷火</span><span class="tag">旧版</span></figcaption><audio controls preload="metadata" src="skill_before.mp3"></audio></figure>
+<figure><figcaption><span>技能喷火</span><span class="tag new">新版</span></figcaption><audio controls preload="metadata" src="skill_after.mp3"></audio></figure>
+</div>
+<h3>频谱对照（六条龙各一口）</h3>
+<p class="note">横轴是时间，纵轴是频率（下低上高），越亮越响，白线是音量。上面是旧版：方块形，突然开关，有成排的横线（持续的音）。下面是新版：吸气渐强、起火、持续、收尾。</p>
+<img class="spec" src="spectrum.jpg" alt="六条龙喷火的频谱：上旧版、下新版">
+</div></section>
+
+<section class="band" id="ref"><div class="wrap">
+<h2>参考了什么</h2>
+<p class="lead">参考的是音效平台 Uppbeat 上专业音效师 Gregor Quendel 的 5 段龙喷火，以及 Epic Stock Media 的一段「龙吼加喷火」。只在浏览器里试听和测量，没有下载，也没有用到它们的任何声音片段，新声音全部是程序合成。</p>
+<div class="scroll"><table>
+<tr><th>测量项</th><th>参考音效里量到的</th><th>新版怎么做</th></tr>
+<tr><td>起火</td><td>约 80 毫秒从无到满，开头高频很足</td><td>约 70 毫秒起满，开头加一下亮的「呼」和低频压力冲击</td></tr>
+<tr><td>持续段的频谱</td><td>100 赫兹以下一大团低频；400 赫兹到 1 万赫兹每个频段差不多一样响，比低频峰低 16–20 分贝</td><td>用八个频段的噪声按参考谱拟合；考虑手机外放，把低频峰挪到 100 赫兹左右，400 赫兹以上整体抬高 5–6 分贝，低频再加饱和泛音，手机上也能听到「轰」</td></tr>
+<tr><td>火焰的翻滚</td><td>低频逐帧起伏 4–6 分贝，中频 2–3 分贝，高频很稳（1–1.5 分贝）</td><td>每个频段自己的起伏，幅度照参考逐段调到一致，外加随机的火舌鼓起</td></tr>
+<tr><td>收尾</td><td>高频先没，低频轰鸣再拖 0.5–1 秒</td><td>收尾段低通逐渐关上，低频单独慢慢衰减，带几声余烬噼啪</td></tr>
+<tr><td>噼啪声</td><td>很少，每秒 0–2 下</td><td>每秒 2–3 下，很轻</td></tr>
+<tr><td>龙吼</td><td>嗓音基频约 55 赫兹，很粗糙（周期不稳、有次谐波），共鸣在 360、640（最强）、900、1600 赫兹</td><td>55–90 赫兹的粗糙嗓音，带次谐波、抖动和「咕噜」颤音，过同样位置的共鸣，和起火同时出来，0.7 秒左右收进火焰里</td></tr>
+</table></div>
+<p class="note">参考链接：<a href="https://uppbeat.io/sfx/dragon-breathing-fire/5687/5324">Dragon breathing fire（Gregor Quendel，Uppbeat）</a>，页面下方「You may also like」里有同一作者的另外几段和 Epic Stock Media 那段。</p>
+</div></section>
+
+<section class="band alt" id="sync"><div class="wrap">
+<h2>怎么跟画面走</h2>
+<ul>
+<li>龙抬头蓄力时（出手前 0.4 秒）放吸气，结尾正好接上喷火开始；倍速时来不及的从中段起播</li>
+<li>火喷出来的同一帧起火；火焰持续多久，持续段就循环多久</li>
+<li>画面里火开始消退（剩 0.23 秒）时按倍速换算淡出，同时接收尾；目标先被烧死、火提前消退时也一样</li>
+<li>龙被眩晕、冰冻或改放技能，火被掐断时，当帧收尾；暂停战斗 0.2 秒后淡出，继续后从持续段接上；切到后台立即全部停止</li>
+<li>技能喷火和普通喷火同时在画面上时，两口火各有各的声音</li>
+</ul>
+<p class="note">这些在测试里逐帧核对过：一倍、二倍、三倍速各跑一遍六条龙，每遍 38 口普通喷火、6 次技能喷火；吸气结尾和喷火开始最多差 1 帧，收尾时刻和画面完全对齐。</p>
+</div></section>
+
+<section class="band" id="victory"><div class="wrap">
+<h2>胜利结算音乐：换回上一版</h2>
+<p class="lead">按要求换回 0.76.307 那版（铜管短号角，2.6 秒），文件和 0.76.307 逐字节相同。标着「不用了」的是 0.76.308 的长笛版，这版起不再使用。</p>
+<div class="pair">
+<figure><figcaption><span>胜利结算</span><span class="tag">0.76.308（不用了）</span></figcaption><audio controls preload="metadata" src="victory_before.mp3"></audio></figure>
+<figure><figcaption><span>胜利结算</span><span class="tag new">0.76.309（换回 0.76.307）</span></figcaption><audio controls preload="metadata" src="victory_after.mp3"></audio></figure>
+</div>
+</div></section>
+
+<footer class="band alt"><div class="wrap note">
+其他声音（武器音效、小丑变身音效、环境声）都保持 0.76.308 的新版，没有改动。录音由测试环境离线重放生成，音量和手机外放会有差别，请以真机为准。
+</div></footer>
+</body>
+</html>
